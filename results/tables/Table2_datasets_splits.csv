@@ -1,8 +1,0 @@
-Source,Version,Licence,Records,Role,Split / use,Energy label
-D1 Azure LLM inference 2024 (conv + code),release dataset-llm-2024,CC-BY-4.0,"44,107,694",Main workload,Tune days 0–3 (12–15 May); test days 4–6 (16–18 May); ×1 load = 2% Bernoulli sample; ×0.5–×4 nested,Measured tokens
-D1 Azure LLM inference 2023 (conv + code),commit 77ed9f0,CC-BY-4.0,"28,185",Cross-year transfer,"Test only (≈1 h, 16 Nov 2023), thinned to the ×1 rate (p = 0.20)",Measured tokens
-D2 BurstGPT,BurstGPT_1.csv (main),CC-BY-4.0,"1,404,294 (25,443 failed rows removed)",Cross-trace transfer,Test days 47–60; cluster sized on days 0–46,Measured tokens
-D3 ML.ENERGY leaderboard,commit 2bdd007 (data 16 Feb 2026),None stated (not redistributed),"101 dense H100 configurations, 9 models",Energy-model calibration,Leave-one-model-out,Reported
-D4 Energy-Languages,commit 1356528,None stated (not redistributed),244 language × benchmark means (27 languages),CPU-model validation,Leave-one-language-out,Reported
-D5 Our World in Data energy,"master, 2025 values",CC-BY-4.0,"India 670.1, USA 384.4, France 41.4 gCO₂e kWh⁻¹",Carbon intensity,Diurnal scenarios a = 0–0.40 (modelled),Reported (yearly) / modelled (hourly)
-D6 EdgeSimPy,1.1.0 (commit d4611f4),GPL-3.0,Server power models,Simulator,Not used in the main harness (see Methods),—
