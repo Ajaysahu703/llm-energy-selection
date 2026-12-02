@@ -1,0 +1,27 @@
+digraph Fig1 {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=11, nodesep=0.45, ranksep=0.55, pad=0.1, bgcolor=white, newrank=true];
+  node  [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=11, penwidth=1.4, margin="0.10,0.06"];
+  edge  [fontname="Liberation Sans", fontsize=10, penwidth=1.3, arrowsize=0.8];
+
+  ctx [fillcolor="#D6EAF8", color="#0072B2", label=<<B>Context signals</B><BR ALIGN="LEFT"/>prompt length n<SUB>in</SUB> and type<BR ALIGN="LEFT"/>predicted output length n&#770;<SUB>out</SUB><BR ALIGN="LEFT"/>tier utilisation and queue<BR ALIGN="LEFT"/>network state<BR ALIGN="LEFT"/>carbon-intensity forecast<BR ALIGN="LEFT"/>>];
+  dec [fillcolor="#FCE9CC", color="#E69F00", label=<<B>Software-level decisions</B><BR ALIGN="LEFT"/>model size (S, M, L)<BR ALIGN="LEFT"/>precision (FP16, INT8, INT4)<BR ALIGN="LEFT"/>token budget<BR ALIGN="LEFT"/>batch cap<BR ALIGN="LEFT"/>tier (edge, fog, cloud)<BR ALIGN="LEFT"/>deferral window<BR ALIGN="LEFT"/>>];
+  exe [fillcolor="#FFFFFF", color="#000000", shape=box, style="filled", penwidth=1.8, label=<<B>Execution</B><BR/>edge device<BR/>fog node<BR/>cloud data centre>];
+  out [fillcolor="#D1F0E6", color="#009E73", label=<<B>Outcomes</B><BR ALIGN="LEFT"/>energy E<BR ALIGN="LEFT"/>carbon C<BR ALIGN="LEFT"/>latency L (TTFT, TPOT)<BR ALIGN="LEFT"/>quality Q<BR ALIGN="LEFT"/>>];
+  led [fillcolor="#F5E1EC", color="#CC79A7", label=<<B>Energy ledger</B><BR/>energy, carbon, SCI<BR/>per request and<BR/>per 1,000 tokens>];
+  cons [shape=note, style="filled", fillcolor="#FFFBE0", color="#7A6E00", label=<<B>Constraints</B><BR ALIGN="LEFT"/>latency SLO<BR ALIGN="LEFT"/>quality floor Q<SUB>min</SUB><BR ALIGN="LEFT"/>tier capacity<BR ALIGN="LEFT"/>>];
+  prov [shape=note, style="filled", fillcolor="#FFFBE0", color="#7A6E00", label=<<B>Uncertainty and provenance</B><BR ALIGN="LEFT"/>measured, modelled,<BR ALIGN="LEFT"/>simulated or reported<BR ALIGN="LEFT"/>95% uncertainty band<BR ALIGN="LEFT"/>>];
+
+  {rank=same; ctx; dec; exe}
+  {rank=same; prov; led; out}
+  {rank=min; cons}
+  cons -> dec [style=dotted, arrowhead=tee, label="bound"];
+  ctx -> dec [label="informs"];
+  dec -> exe [label="configures"];
+  ctx -> prov [style=invis];
+  dec -> led [style=invis];
+  exe -> out [label="produces"];
+  prov -> led [style=dotted, arrowhead=tee, label="labels"];
+  led -> out [style=invis];
+  out -> led [label="accounted in", constraint=false];
+  led -> dec [label="feedback: capacity\nmultipliers", style=dashed, color="#D55E00", fontcolor="#D55E00", constraint=false];
+}
