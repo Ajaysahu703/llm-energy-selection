@@ -1,6 +1,0 @@
-item,planned_source,status,substitution,reason,date
-hourly carbon intensity (O3),NESO carbon-intensity API; Electricity Maps portal,unreachable (proxy 000/403),labelled diurnal scenarios built from D5 yearly means with stated amplitudes,host not on workspace allowlist; not routed around,2026-11-26
-small open LMs (O1),huggingface.co,unreachable (403),tiny GPT-style model built in workspace (PyTorch CPU) as mechanism check only,host blocked,2026-11-26
-torch wheel,download.pytorch.org,unreachable (403),torch from PyPI,host blocked,2026-11-26
-EdgeSimPy (D6),pip git+github,installed (edge_sim_py 1.1.0),none,—,2026-11-26
-simulator (D6),EdgeSimPy event-driven run,installed but not used in the S4 harness,interval-based vectorised queueing model (Sakasegawa M/G/c) in code/harness.py; EdgeSimPy reserved for an S5 placement cross-check,full traces (44 M requests/week) exceed what an event-driven run can process on 2 vCPU,2026-11-26
