@@ -8,7 +8,7 @@ Code, derived results, and provenance logs for the article:
 >
 > *Scientific Reports* (submitted)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24751398.svg)](https://doi.org/10.5281/zenodo.24751398)
 
 ---
 
@@ -179,7 +179,7 @@ If you use this code or data, please cite:
 
 See also [CITATION.cff](CITATION.cff).
 
-**Archived release:** DOI [to be added after the Zenodo release]
+**Archived release:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24751398.svg)](https://doi.org/10.5281/zenodo.24751398)
 
 ## Contact
 
